@@ -12,7 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initReveal();
   initCounters();
   initNewsletter();
-  document.getElementById("year").textContent = new Date().getFullYear();
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 });
 
 /* ---------- En-tête : ombre au défilement ---------- */
@@ -47,6 +48,7 @@ function initCountdown() {
     minutes: document.querySelector('[data-unit="minutes"]'),
     seconds: document.querySelector('[data-unit="seconds"]'),
   };
+  if (!units.days) return; // pas de compte à rebours sur cette page
 
   const pad = (n, size = 2) => String(n).padStart(size, "0");
 
@@ -118,6 +120,7 @@ function initNewsletter() {
   const form = document.getElementById("newsletter-form");
   const input = document.getElementById("email");
   const message = document.getElementById("newsletter-message");
+  if (!form) return; // pas de newsletter sur cette page
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
