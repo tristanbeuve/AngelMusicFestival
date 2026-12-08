@@ -390,7 +390,20 @@ button, input { font: inherit; }
 .footer__brand { display: flex; flex-direction: column; }
 .footer__name { font-family: var(--font-display); font-size: 1.5rem; color: var(--yellow); text-transform: uppercase; }
 .footer__tag { letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.75rem; color: var(--pink); }
-.footer__links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+
+/* Icônes des réseaux sociaux */
+.footer__links a.social {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid currentColor;
+}
+.footer__links a.social:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.social svg {
+  width: 22px; height: 22px; fill: none;
+  stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.social .social__dot { fill: currentColor; }
 .footer__links a { opacity: 0.8; transition: opacity var(--transition), color var(--transition); }
 .footer__links a:hover { opacity: 1; color: var(--yellow); }
 .footer__copy { flex-basis: 100%; font-size: 0.85rem; opacity: 0.6; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.5rem; }
