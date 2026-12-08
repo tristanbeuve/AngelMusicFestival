@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Angel Music Festival Pop · Charte graphique v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Valeurs reprises telles quelles de css/style.css */
+  :root{
+    --yellow:#f8cf5c; --yellow-light:#fde69f; --indigo:#3a2bd2;
+    --indigo-dark:#24189a; --indigo-deep:#160f63; --pink:#f2607f;
+    --pink-light:#ff8fa6; --ink:#1b1a2e; --white:#fffdf6; --error:#c0183d;
+    --ok:#1e7a4a;
+    --font-display:"Archivo Black","Arial Black",sans-serif;
+    --font-body:"Space Grotesk",system-ui,sans-serif;
+    --radius:22px; --radius-lg:36px;
+  }
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:var(--font-body);color:var(--ink);background:#888}
+
+  .page{width:210mm;height:297mm;position:relative;overflow:hidden;
+    background:var(--yellow);padding:52px 58px 0;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto;break-after:auto}
+
+  .foot{position:absolute;left:58px;right:58px;bottom:26px;display:flex;justify-content:space-between;
+    font-size:11px}
+  .foot b{color:var(--indigo)}
+
+  /* En-têtes de section */
+  .sec{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .sec__num{background:var(--indigo);color:var(--white);font-weight:700;font-size:13px;
+    padding:5px 13px;border-radius:999px;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+  .sec h2{font-family:var(--font-display);font-weight:400;font-size:38px;line-height:1;
+    text-transform:uppercase;color:var(--indigo)}
+  .intro{font-size:13px;margin-bottom:20px}
+  .mt{margin-top:28px}
+  .page--tight .mt{margin-top:20px}
+
+  .card{background:var(--white);border:2.5px solid var(--ink);border-radius:var(--radius);
+    box-shadow:0 5px 0 var(--ink);padding:16px 20px}
+  .card__title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--indigo);margin-bottom:10px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+  /* ---------- Couverture ---------- */
+  .cover{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:300px}
+  .blob{position:absolute;border-radius:50%}
+  .emblem{width:420px;overflow:visible}
+  .emblem path,.emblem rect,.emblem ellipse{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .cover h1{font-family:var(--font-display);font-weight:400;font-size:84px;line-height:.88;
+    text-transform:uppercase;color:var(--indigo);text-shadow:5px 5px 0 var(--pink);margin-top:10px}
+  .cover .base{font-weight:700;font-size:15px;letter-spacing:.4em;text-transform:uppercase;margin-top:22px}
+  .pill-big{margin-top:40px;background:var(--indigo);color:var(--white);font-family:var(--font-display);
+    font-size:26px;text-transform:uppercase;padding:16px 52px;border-radius:999px;
+    border:2.5px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+  .cover .lead{margin-top:46px;font-size:15px;line-height:1.6}
+  .cover .ver{position:absolute;bottom:58px;left:0;right:0;font-weight:700;font-size:13px}
+
+  /* ---------- Couleurs ---------- */
+  .swatches{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+  .sw{display:flex;gap:16px;align-items:center;padding:12px 14px}
+  .sw__chip{width:70px;height:70px;flex:none;border-radius:14px;border:2.5px solid var(--ink)}
+  .sw h3{font-size:16px;font-weight:700;line-height:1.2}
+  .sw code{display:block;font:700 13px/1.6 "Courier New",monospace;color:var(--indigo);letter-spacing:.06em}
+  .sw p{font-size:11.5px;line-height:1.35}
+  .sw--brand{grid-column:span 1}
+
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  td{padding:4px 0;vertical-align:top}
+  td:first-child{font-weight:700;width:36%}
+  td.r{text-align:right;font-weight:700;white-space:nowrap}
+  .ok{color:var(--ok)} .no{color:var(--error)} .warn{color:#9a5a00}
+
+  /* ---------- Typographie ---------- */
+  .spec{font-size:11px;font-weight:700;margin-bottom:6px}
+  .demo-title{font-family:var(--font-display);font-size:40px;line-height:1;color:var(--indigo);text-transform:uppercase}
+  .demo-text{font-size:24px;font-weight:700;color:var(--indigo);line-height:1.2}
+  .note{font-size:11.5px;line-height:1.45;margin-top:12px}
+  .scale td{padding:5px 0;font-size:12.5px}
+  .scale td:first-child{width:28%}
+  .scale td:nth-child(2){width:42%}
+
+  /* ---------- Icônes ---------- */
+  .icons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .ico{height:122px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
+  .ico span{font-size:12px;font-weight:700}
+  .tile{width:56px;height:56px;border-radius:16px;background:var(--indigo);display:grid;place-items:center}
+  .tile svg{width:28px;height:28px;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .burger{display:flex;flex-direction:column;gap:5px}
+  .burger i{display:block;width:26px;height:3px;border-radius:3px;background:var(--indigo)}
+
+  /* ---------- Composants (reprise du site) ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;font-weight:700;
+    font-size:14px;letter-spacing:.02em;border:2.5px solid var(--ink);border-radius:999px;
+    box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+  .btn--primary{background:var(--indigo);color:var(--white)}
+  .btn--ghost{background:transparent;color:var(--indigo)}
+  .btn--yellow{background:var(--yellow);color:var(--ink)}
+  .btn--sm{padding:8px 16px;font-size:13px}
+  .btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .on-pink{background:var(--pink);border-radius:999px;padding:8px}
+
+  .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--indigo)}
+  .kicker::before{content:"";display:inline-block;width:26px;height:9px;border:2.5px solid var(--pink);
+    border-radius:50%;margin-right:9px;vertical-align:middle}
+  .link-arrow{display:inline-flex;gap:8px;font-weight:700;color:var(--indigo);border-bottom:2px solid var(--pink);
+    padding-bottom:2px;font-size:14px}
+
+  .countdown{display:flex;gap:8px}
+  .cd{flex:1;padding:8px 4px;background:var(--white);border:2.5px solid var(--ink);border-radius:16px;
+    box-shadow:0 4px 0 var(--ink);display:flex;flex-direction:column;align-items:center}
+  .cd b{font-family:var(--font-display);font-weight:400;font-size:24px;line-height:1;color:var(--indigo)}
+  .cd small{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;margin-top:3px}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .st{background:var(--white);border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);
+    padding:12px 8px;text-align:center}
+  .st b{display:block;font-family:var(--font-display);font-weight:400;font-size:32px;line-height:1;color:var(--indigo)}
+  .st small{font-weight:700;text-transform:uppercase;letter-spacing:.15em;font-size:10px}
+  .st:nth-child(2){background:var(--indigo);color:var(--white);transform:rotate(-1.5deg)}
+  .st:nth-child(2) b{color:var(--yellow)}
+  .st:nth-child(3){background:var(--pink);transform:rotate(-1.5deg)}
+
+  .lineup{background:var(--indigo);border-radius:var(--radius);padding:16px;display:flex;gap:14px;height:100%}
+  .artist{flex:1;color:var(--white)}
+  .artist__visual{aspect-ratio:3/4;border-radius:16px;border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--indigo-deep);
+    position:relative;overflow:hidden;margin-bottom:10px}
+  .artist__visual span{position:absolute;top:9px;left:9px;background:var(--white);color:var(--ink);font-size:9px;
+    font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:3px 8px;border-radius:999px;border:2px solid var(--ink)}
+  .artist__visual::after{content:"";position:absolute;left:50%;bottom:22%;width:46%;aspect-ratio:1;border-radius:50%;
+    transform:translateX(-50%);background:rgba(255,255,255,.25);box-shadow:0 -26px 0 -18px rgba(255,255,255,.25)}
+  .v1{background:linear-gradient(160deg,var(--pink),var(--pink-light))}
+  .v2{background:linear-gradient(160deg,var(--yellow),#ffb547)}
+  .artist h4{font-family:var(--font-display);font-weight:400;font-size:15px;text-transform:uppercase;line-height:1.1}
+  .artist p{color:var(--yellow);font-weight:500;font-size:11px}
+
+  .info{background:var(--yellow);border:2.5px solid var(--ink);border-radius:var(--radius);box-shadow:0 5px 0 var(--ink);padding:16px}
+  .info .tile{width:44px;height:44px;border-radius:13px;margin-bottom:10px}
+  .info .tile svg{width:22px;height:22px}
+  .info h4{font-family:var(--font-display);font-weight:400;font-size:18px;text-transform:uppercase;color:var(--indigo)}
+  .info p{font-size:12px;line-height:1.45}
+
+  .marquee{background:var(--indigo);color:var(--yellow);border-block:2.5px solid var(--ink);padding:9px 0;
+    transform:rotate(-1.5deg);margin:18px -20px 10px;overflow:hidden;white-space:nowrap;
+    font-family:var(--font-display);font-size:17px;text-transform:uppercase}
+  .marquee span{margin-right:18px}
+  .marquee span:nth-child(even){color:var(--pink)}
+
+  /* ---------- Règles ---------- */
+  .rules ul{list-style:none;font-size:12.5px;line-height:1.6}
+  .rules li::before{content:"• "}
+  .do .card__title{color:var(--ok)}
+  .dont .card__title{color:var(--error)}
+  .fix{background:var(--white)}
+  .fix .card__title{color:#9a5a00}
+  .fix table td:first-child{width:40%}
+
+  pre{background:var(--ink);color:var(--yellow-light);border-radius:var(--radius);padding:18px 22px;
+    font:11px/1.55 "Courier New",monospace;white-space:pre}
+  pre .c{color:var(--pink-light)}
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 · COUVERTURE ======================= -->
+<section class="page cover">
+  <div class="blob" style="width:300px;height:300px;background:var(--indigo);top:-90px;right:-90px;border:2.5px solid var(--ink)"></div>
+  <div class="blob" style="width:230px;height:230px;background:var(--pink);bottom:-50px;left:-60px;border:2.5px solid var(--ink)"></div>
+  <div class="blob" style="width:52px;height:52px;background:var(--yellow-light);top:170px;left:120px"></div>
+  <div class="blob" style="width:30px;height:30px;background:var(--pink-light);top:290px;left:230px"></div>
+  <div class="blob" style="width:44px;height:44px;background:var(--yellow-light);top:900px;right:170px"></div>
+  <div class="blob" style="width:24px;height:24px;background:var(--pink-light);top:990px;right:90px"></div>
+
+  <svg class="emblem" viewBox="0 0 400 200" aria-hidden="true">
+    <ellipse cx="200" cy="22" rx="34" ry="9" stroke="#f2607f" stroke-width="6"/>
+    <g stroke="#3a2bd2" stroke-width="7">
+      <path d="M160 120 C 120 70, 60 60, 10 70"/><path d="M160 140 C 115 105, 70 100, 30 110"/><path d="M160 160 C 125 140, 90 135, 60 145"/>
+      <path d="M240 120 C 280 70, 340 60, 390 70"/><path d="M240 140 C 285 105, 330 100, 370 110"/><path d="M240 160 C 275 140, 310 135, 340 145"/>
+    </g>
+    <rect x="182" y="55" width="36" height="80" rx="18" stroke="#3a2bd2" stroke-width="8" style="fill:#3a2bd2"/>
+    <path d="M170 115 C 170 160, 230 160, 230 115 M200 152 V 180 M182 182 H 218" stroke="#3a2bd2" stroke-width="8"/>
+  </svg>
+
+  <h1>Angel Music</h1>
+  <p class="base">Festival Pop</p>
+  <div class="pill-big">Charte graphique</div>
+  <p class="lead">Univers : un festival pop, solaire et céleste.<br>
+    Formes rondes, contours encre et ombres décalées, une auréole rose en signature.</p>
+  <p class="ver">Version 2 · 8 décembre 2026 · alignée sur le site actuel</p>
+</section>
+
+<!-- ======================= PAGE 2 · COULEURS ======================= -->
+<section class="page">
+  <div class="sec"><span class="sec__num">01</span><h2>Couleurs</h2></div>
+  <p class="intro">Trois couleurs de marque issues du logo, sept de soutien. Le jaune porte le fond, l'indigo les titres et la structure, le rose l'accent. L'encre dessine les contours et les ombres.</p>
+
+  <div class="swatches">
+    <div class="card sw"><div class="sw__chip" style="background:#f8cf5c"></div><div><h3>Jaune soleil</h3><code>#F8CF5C</code><p>Fond principal, cartes infos · 60 %</p></div></div>
+    <div class="card sw"><div class="sw__chip" style="background:#3a2bd2"></div><div><h3>Bleu indigo</h3><code>#3A2BD2</code><p>Titres, boutons, programmation · 30 %</p></div></div>
+    <div class="card sw"><div class="sw__chip" style="background:#f2607f"></div><div><h3>Rose halo</h3><code>#F2607F</code><p>Auréole, accents, billetterie · 10 %</p></div></div>
+    <div class="card sw"><div class="sw__chip" style="background:#1b1a2e"></div><div><h3>Encre</h3><code>#1B1A2E</code><p>Texte, contours, ombres, pied de page</p></div></div>
+    <div class="card sw"><div class="sw__chip" style="background:#fffdf6"></div><div><h3>Blanc cassé</h3><code>#FFFDF6</code><p>Section infos, cartes, compteurs</p></div></div>
+    <div class="card sw"><div class="sw__chip" style="background:#fde69f"></div><div><h3>Jaune clair</h3><code>#FDE69F</code><p>Halo du hero, survol du bouton jaune</p></div></div>
+    <div class="card sw"><div class="sw__chip" style="background:#24189a"></div><div><h3>Indigo foncé</h3><code>#24189A</code><p>Survol du bouton principal</p></div></div>
+    <div class="card sw"><div class="sw__chip" style="background:#160f63"></div><div><h3>Indigo profond</h3><code>#160F63</code><p>Ombre des cartes artistes</p></div></div>
+    <div class="card sw"><div class="sw__chip" style="background:#ff8fa6"></div><div><h3>Rose clair</h3><code>#FF8FA6</code><p>Dégradés des visuels artistes</p></div></div>
+    <div class="card sw"><div class="sw__chip" style="background:#c0183d"></div><div><h3>Rouge erreur</h3><code>#C0183D</code><p>Messages d'erreur du formulaire</p></div></div>
+  </div>
+
+  <div class="card mt">
+    <p class="card__title">Contrastes mesurés sur le site</p>
+    <table>
+      <tr><td>Indigo sur jaune</td><td>Titres, liens</td><td class="r ok">5,7:1 · OK</td></tr>
+      <tr><td>Blanc cassé sur indigo</td><td>Boutons, section programmation</td><td class="r ok">8,4:1 · OK</td></tr>
+      <tr><td>Encre sur jaune ou blanc</td><td>Texte courant</td><td class="r ok">11,4 à 16,7:1 · OK</td></tr>
+      <tr><td>Jaune sur indigo</td><td>Bandeau, horaires des artistes</td><td class="r ok">5,7:1 · OK</td></tr>
+      <tr><td>Encre sur rose / rose sur encre</td><td>Texte du bloc billetterie, baseline du pied de page</td><td class="r ok">5,5:1 · OK</td></tr>
+      <tr><td>Rouge erreur sur jaune</td><td>Message d'erreur newsletter</td><td class="r warn">4,1:1 · LIMITE</td></tr>
+      <tr><td>Indigo sur rose</td><td>Titre du bloc billetterie</td><td class="r no">2,7:1 · NON</td></tr>
+      <tr><td>Rose sur jaune</td><td>Mot « céleste » du titre À propos</td><td class="r no">2,1:1 · NON</td></tr>
+    </table>
+  </div>
+
+  <div class="foot"><span>Angel Music Festival Pop · Charte graphique v2 · 8 décembre 2026</span><b>2</b></div>
+</section>
+
+<!-- ======================= PAGE 3 · TYPO + ICÔNES ======================= -->
+<section class="page">
+  <div class="sec"><span class="sec__num">02</span><h2>Typographie</h2></div>
+
+  <div class="grid2">
+    <div class="card">
+      <p class="spec">TITRES · Archivo Black</p>
+      <p class="demo-title">Votre envol</p>
+      <p class="note">Une seule graisse, toujours en majuscules, interlignage serré (0,88 à 1,05). Repli : Arial Black.</p>
+    </div>
+    <div class="card">
+      <p class="spec">TEXTE · Space Grotesk</p>
+      <p class="demo-text">Scène Halo · 22h00</p>
+      <p class="note">Régulier 400 pour le corps, 500 pour la navigation, 700 pour les labels et les boutons. Repli : system-ui.</p>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <p class="card__title">Échelle typographique</p>
+    <table class="scale">
+      <tr><td>H1 · titre du hero</td><td>Archivo Black, majuscules, ombre rose 6 px</td><td>64 à 176 px · interligne 0,88</td></tr>
+      <tr><td>H2 · titres de section</td><td>Archivo Black, majuscules</td><td>32 à 53 px · interligne 1,05</td></tr>
+      <tr><td>H3 · cartes</td><td>Archivo Black, majuscules</td><td>21 à 22 px</td></tr>
+      <tr><td>Chiffres</td><td>Archivo Black (compteurs, chiffres clés)</td><td>26 à 54 px</td></tr>
+      <tr><td>Corps</td><td>Space Grotesk 400</td><td>17 px · interligne 1,6</td></tr>
+      <tr><td>Navigation</td><td>Space Grotesk 500</td><td>17 px</td></tr>
+      <tr><td>Bouton</td><td>Space Grotesk 700, +0,02 em</td><td>17 px (15 px en petit)</td></tr>
+      <tr><td>Sur-titre</td><td>Space Grotesk 700, majuscules</td><td>13,6 px · +0,3 em</td></tr>
+      <tr><td>Label</td><td>Space Grotesk 700, majuscules</td><td>12 px · +0,12 à 0,15 em</td></tr>
+    </table>
+  </div>
+
+  <div class="sec mt" style="margin-top:34px"><span class="sec__num">03</span><h2>Icônes</h2></div>
+  <p class="intro">Style trait : 2 px, bouts et angles arrondis, sans remplissage. Jaune sur pavé indigo de 56 px (rayon 16 px).</p>
+
+  <div class="icons">
+    <div class="card ico"><div class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><span>Dates</span></div>
+    <div class="card ico"><div class="tile"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><span>Lieu</span></div>
+    <div class="card ico"><div class="tile"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></div><span>Billets</span></div>
+    <div class="card ico">
+      <svg viewBox="0 0 400 200" style="width:96px;overflow:visible" aria-hidden="true">
+        <ellipse cx="200" cy="22" rx="34" ry="9" fill="none" stroke="#f2607f" stroke-width="12"/>
+        <g fill="none" stroke="#3a2bd2" stroke-width="14" stroke-linecap="round">
+          <path d="M160 120 C 120 70, 60 60, 10 70"/><path d="M160 140 C 115 105, 70 100, 30 110"/><path d="M160 160 C 125 140, 90 135, 60 145"/>
+          <path d="M240 120 C 280 70, 340 60, 390 70"/><path d="M240 140 C 285 105, 330 100, 370 110"/><path d="M240 160 C 275 140, 310 135, 340 145"/>
+        </g>
+        <rect x="182" y="55" width="36" height="80" rx="18" fill="#3a2bd2"/>
+        <path d="M170 115 C 170 160, 230 160, 230 115 M200 152 V 180 M182 182 H 218" fill="none" stroke="#3a2bd2" stroke-width="14" stroke-linecap="round"/>
+      </svg><span>Ailes (logo)</span></div>
+    <div class="card ico"><div class="burger"><i></i><i></i><i></i></div><span>Menu</span></div>
+    <div class="card ico"><span class="link-arrow" style="font-size:13px">Lien <span>→</span></span><span>Flèche</span></div>
+    <div class="card ico"><div style="background:var(--indigo);color:var(--pink);font-size:26px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center">★</div><span>Étoile (bandeau)</span></div>
+    <div class="card ico"><div style="width:48px;height:16px;border:3px solid var(--pink);border-radius:50%"></div><span>Auréole</span></div>
+  </div>
+
+  <div class="foot"><span>Angel Music Festival Pop · Charte graphique v2 · 8 décembre 2026</span><b>3</b></div>
+</section>
+
+<!-- ======================= PAGE 4 · COMPOSANTS ======================= -->
+<section class="page page--tight">
+  <div class="sec"><span class="sec__num">04</span><h2>Composants</h2></div>
+
+  <div class="card">
+    <p class="card__title">Boutons</p>
+    <div class="btns">
+      <span class="btn btn--primary">Réserver mon pass</span>
+      <span class="btn btn--ghost">Voir la programmation</span>
+      <span class="on-pink"><span class="btn btn--yellow">Acheter mes billets</span></span>
+      <span class="btn btn--primary btn--sm">Billetterie</span>
+    </div>
+    <p class="note">Principal, fantôme, jaune (sur fond rose ou indigo), petit (en-tête). Survol : le bouton remonte de 2 px et l'ombre passe à 6 px. Clic : il descend de 3 px, ombre 1 px.</p>
+  </div>
+
+  <div class="grid2 mt">
+    <div class="card">
+      <p class="card__title">Sur-titre et lien</p>
+      <p class="kicker">Le festival</p>
+      <p style="font-family:var(--font-display);font-size:22px;line-height:1.05;color:var(--indigo);text-transform:uppercase;margin:8px 0 14px">La pop comme on l'aime</p>
+      <span class="link-arrow">En savoir plus <span>→</span></span>
+    </div>
+    <div class="card">
+      <p class="card__title">Compte à rebours</p>
+      <div class="countdown">
+        <div class="cd"><b>212</b><small>jours</small></div>
+        <div class="cd"><b>23</b><small>heures</small></div>
+        <div class="cd"><b>39</b><small>min</small></div>
+        <div class="cd"><b>19</b><small>sec</small></div>
+      </div>
+      <p class="note">Tuiles blanc cassé, chiffres Archivo Black tabulaires.</p>
+    </div>
+  </div>
+
+  <div class="grid2 mt">
+    <div class="card">
+      <p class="card__title">Chiffres clés</p>
+      <div class="stats">
+        <div class="st"><b>40</b><small>artistes</small></div>
+        <div class="st"><b>4</b><small>scènes</small></div>
+        <div class="st"><b>3</b><small>jours</small></div>
+        <div class="st"><b>25k</b><small>festivaliers</small></div>
+      </div>
+    </div>
+    <div class="lineup">
+      <div class="artist"><div class="artist__visual v1"><span>Vendredi</span></div><h4>Nova Lumière</h4><p>Scène Halo · 22h00</p></div>
+      <div class="artist"><div class="artist__visual v2"><span>Vendredi</span></div><h4>The Seraphs</h4><p>Scène Ailes · 20h30</p></div>
+    </div>
+  </div>
+
+  <div class="grid2 mt">
+    <div class="info">
+      <div class="tile"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+      <h4>Lieu</h4>
+      <p>Parc des Anges, Lyon. Accès en tram, navettes gratuites depuis la gare.</p>
+    </div>
+    <div class="card" style="overflow:hidden">
+      <p class="card__title">Bandeau défilant</p>
+      <div class="marquee"><span>3 jours</span><span>★</span><span>4 scènes</span><span>★</span><span>40 artistes</span><span>★</span><span>100 % pop</span></div>
+      <p class="note">Incliné de −1,5°, défilement continu de 22 s.</p>
+    </div>
+  </div>
+
+  <p class="note" style="margin-top:22px;font-size:12px">Formes : rayon de 22 px pour les cartes et de 36 px pour les grands blocs, pilules pour les boutons et les pastilles, contour encre de 2,5 px, ombre décalée nette de 4 à 8 px. Motifs : auréoles roses, cartes légèrement inclinées (−1,5°), bandeau incliné, dégradés doux réservés au halo du hero et aux visuels d'artistes.</p>
+
+  <div class="foot"><span>Angel Music Festival Pop · Charte graphique v2 · 8 décembre 2026</span><b>4</b></div>
+</section>
+
+<!-- ======================= PAGE 5 · RÈGLES + CSS ======================= -->
+<section class="page">
+  <div class="sec"><span class="sec__num">05</span><h2>Règles d'usage</h2></div>
+
+  <div class="grid2 rules">
+    <div class="card do">
+      <p class="card__title">À faire</p>
+      <ul>
+        <li>Fond jaune soleil, texte encre, titres indigo</li>
+        <li>Titres en majuscules Archivo Black</li>
+        <li>Contour encre de 2,5 px et ombre décalée nette</li>
+        <li>Une auréole rose devant chaque sur-titre</li>
+        <li>Boutons et pastilles en pilule</li>
+      </ul>
+    </div>
+    <div class="card dont">
+      <p class="card__title">À éviter</p>
+      <ul>
+        <li>Ombres floues (seule l'ombre rose du titre hero est colorée)</li>
+        <li>Texte rose sur jaune</li>
+        <li>Texte indigo sur rose</li>
+        <li>Plus de deux polices</li>
+        <li>Déformer ou recolorer le logo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card fix mt rules">
+    <p class="card__title">À corriger sur le site actuel</p>
+    <table>
+      <tr><td>Mot « céleste » (À propos)</td><td>Rose sur jaune, 2,1:1 : passer en indigo, souligné rose</td></tr>
+      <tr><td>Titre du bloc billetterie</td><td>Indigo sur rose, 2,7:1 : passer en encre (5,5:1)</td></tr>
+      <tr><td>Message d'erreur newsletter</td><td>Rouge sur jaune, 4,1:1 : foncer le rouge ou l'afficher sur blanc</td></tr>
+    </table>
+  </div>
+
+  <div class="sec" style="margin-top:34px"><span class="sec__num">06</span><h2>CSS à appliquer</h2></div>
+<pre>:root{
+  --yellow:#f8cf5c; --yellow-light:#fde69f; --indigo:#3a2bd2;
+  --indigo-dark:#24189a; --indigo-deep:#160f63; --pink:#f2607f;
+  --pink-light:#ff8fa6; --ink:#1b1a2e; --white:#fffdf6;
+  --font-display:"Archivo Black","Arial Black",sans-serif;
+  --font-body:"Space Grotesk",system-ui,sans-serif;
+  --radius:22px; --radius-lg:36px; --shadow:0 6px 0 var(--ink);
+}
+body{background:var(--yellow);color:var(--ink);font:17px/1.6 var(--font-body)}
+.section__title{font-family:var(--font-display);text-transform:uppercase;
+  color:var(--indigo);line-height:1.05}
+.btn{border:2.5px solid var(--ink);border-radius:999px;font-weight:700;
+  padding:.95rem 1.8rem;box-shadow:0 4px 0 var(--ink)}
+.btn--primary{background:var(--indigo);color:var(--white)}
+.btn--ghost{background:transparent;color:var(--indigo)}
+.btn--yellow{background:var(--yellow);color:var(--ink)}
+.info-card{background:var(--yellow);border:2.5px solid var(--ink);
+  border-radius:var(--radius);box-shadow:var(--shadow)}</pre>
+
+  <div class="foot"><span>Angel Music Festival Pop · Charte graphique v2 · 8 décembre 2026</span><b>5</b></div>
+</section>
+
+</body>
+</html>
