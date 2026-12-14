@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Angel Music – Festival Pop. Trois jours de musique, de scènes et de bonnes ondes.">
+  <meta name="description" content="Angel Music – Festival Pop. Deux jours de musique, de scènes et de bonnes ondes, les 24 et 25 juillet 2027.">
   <title>Angel Music – Festival Pop</title>
   <link rel="icon" type="image/png" href="assets/img/logo.png">
 
@@ -31,7 +31,7 @@
         <ul class="nav__list">
           <li><a href="index.html" class="nav__link is-active" aria-current="page">Accueil</a></li>
           <!-- TODO : renseigner les liens vers les futures pages -->
-          <li><a href="#" class="nav__link">Programmation</a></li>
+          <li><a href="programmation.html" class="nav__link">Programmation</a></li>
           <li><a href="#" class="nav__link">Infos pratiques</a></li>
           <li><a href="partenaires.html" class="nav__link">Partenaires</a></li>
           <li><a href="#" class="nav__link">Contact</a></li>
@@ -64,7 +64,7 @@
         <p class="hero__kicker">Festival Pop · Édition 2027</p>
         <h1 class="hero__title">Angel<br>Music</h1>
         <p class="hero__dates">
-          <span>9 · 10 · 11 juillet 2027</span>
+          <span>24 · 25 juillet 2027</span>
           <span class="hero__dot" aria-hidden="true"></span>
           <span>Parc des Anges, Lyon</span>
         </p>
@@ -85,8 +85,8 @@
       <!-- Bandeau défilant -->
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
-          <span>3 jours</span><span>★</span><span>4 scènes</span><span>★</span><span>40 artistes</span><span>★</span><span>100 % pop</span><span>★</span>
-          <span>3 jours</span><span>★</span><span>4 scènes</span><span>★</span><span>40 artistes</span><span>★</span><span>100 % pop</span><span>★</span>
+          <span>2 jours</span><span>★</span><span>4 scènes</span><span>★</span><span>40 artistes</span><span>★</span><span>100 % pop</span><span>★</span>
+          <span>2 jours</span><span>★</span><span>4 scènes</span><span>★</span><span>40 artistes</span><span>★</span><span>100 % pop</span><span>★</span>
         </div>
       </div>
     </section>
@@ -99,7 +99,7 @@
           <h2 class="section__title">La pop comme on l'aime&nbsp;: <em>céleste</em>.</h2>
           <p>
             Angel Music réunit chaque été les voix montantes et les grands noms de la scène pop
-            pour trois jours de concerts, de rencontres et de bonnes ondes. Un festival à taille
+            pour un week-end de concerts, de rencontres et de bonnes ondes. Un festival à taille
             humaine, pensé pour vivre la musique au plus près des artistes.
           </p>
           <a href="#infos" class="link-arrow">En savoir plus <span aria-hidden="true">→</span></a>
@@ -108,7 +108,7 @@
         <ul class="stats reveal">
           <li class="stats__item"><span class="stats__value" data-count="40">0</span><span class="stats__label">artistes</span></li>
           <li class="stats__item"><span class="stats__value" data-count="4">0</span><span class="stats__label">scènes</span></li>
-          <li class="stats__item"><span class="stats__value" data-count="3">0</span><span class="stats__label">jours</span></li>
+          <li class="stats__item"><span class="stats__value" data-count="2">0</span><span class="stats__label">jours</span></li>
           <li class="stats__item"><span class="stats__value" data-count="25" data-suffix="k">0</span><span class="stats__label">festivaliers</span></li>
         </ul>
       </div>
@@ -130,39 +130,50 @@
           <div class="headliner__body">
             <p class="headliner__tag">Tête d'affiche</p>
             <h3 class="headliner__name">Dua Lipa</h3>
-            <p class="headliner__meta">Samedi 10 juillet · Scène Halo · 23h00</p>
+            <p class="headliner__meta">Samedi 24 juillet · Grande Scène · 21h00</p>
             <p class="headliner__text">
-              La reine de la pop dance vient clôturer la grande soirée du samedi :
-              un show lumineux pour faire danser tout le Parc des Anges.
+              La reine de la pop dance illumine la grande soirée du samedi.
+              Pendant son concert, toutes les autres scènes font silence : tout le Parc des Anges danse avec elle.
             </p>
+            <a href="artiste.html?id=dua-lipa" class="btn btn--primary headliner__link">Voir la fiche artiste</a>
           </div>
         </article>
 
-        <div class="lineup__grid">
-          <article class="artist reveal">
-            <div class="artist__visual artist__visual--1"><span>Vendredi</span></div>
-            <h3 class="artist__name">Nova Lumière</h3>
-            <p class="artist__meta">Scène Halo · 22h00</p>
-          </article>
-          <article class="artist reveal">
-            <div class="artist__visual artist__visual--2"><span>Vendredi</span></div>
-            <h3 class="artist__name">The Seraphs</h3>
-            <p class="artist__meta">Scène Ailes · 20h30</p>
-          </article>
-          <article class="artist reveal">
+        <div class="lineup__grid lineup__grid--3">
+          <article class="artist artist--link reveal">
             <div class="artist__visual artist__visual--3"><span>Samedi</span></div>
-            <h3 class="artist__name">Lola Skye</h3>
-            <p class="artist__meta">Scène Nuage · 20h00</p>
+            <h3 class="artist__name"><a href="artiste.html?id=salome-rive">Salomé Rive</a></h3>
+            <p class="artist__meta">Scène Découvertes · 17h00</p>
           </article>
-          <article class="artist reveal">
-            <div class="artist__visual artist__visual--4"><span>Dimanche</span></div>
-            <h3 class="artist__name">Cherub Club</h3>
-            <p class="artist__meta">Scène Nuage · 21h00</p>
+          <article class="artist artist--link reveal">
+            <div class="artist__visual artist__visual--1"><span>Samedi</span></div>
+            <h3 class="artist__name"><a href="artiste.html?id=kassandre">Kassandre</a></h3>
+            <p class="artist__meta">Grande Scène · 19h00</p>
+          </article>
+          <article class="artist artist--link reveal">
+            <div class="artist__visual artist__visual--4"><span>Samedi</span></div>
+            <h3 class="artist__name"><a href="artiste.html?id=pulse-unit">Pulse Unit</a></h3>
+            <p class="artist__meta">Scène Électro · 19h00</p>
+          </article>
+          <article class="artist artist--link reveal">
+            <div class="artist__visual artist__visual--2"><span>Samedi</span></div>
+            <h3 class="artist__name"><a href="artiste.html?id=les-indecis">Les Indécis</a></h3>
+            <p class="artist__meta">Le Chapiteau · 19h00 · acoustique</p>
+          </article>
+          <article class="artist artist--link reveal">
+            <div class="artist__visual artist__visual--1"><span>Samedi</span></div>
+            <h3 class="artist__name"><a href="artiste.html?id=nova-kid">Nova Kid</a></h3>
+            <p class="artist__meta">Scène Électro · 23h00</p>
+          </article>
+          <article class="artist artist--link reveal">
+            <div class="artist__visual artist__visual--3"><span>Dimanche</span></div>
+            <h3 class="artist__name"><a href="artiste.html?id=marlo-et-les-ondes">Marlo &amp; les Ondes</a></h3>
+            <p class="artist__meta">Grande Scène · 19h00</p>
           </article>
         </div>
 
         <div class="lineup__more reveal">
-          <a href="#" class="btn btn--yellow">Toute la programmation</a>
+          <a href="programmation.html" class="btn btn--yellow">Toute la programmation</a>
         </div>
       </div>
     </section>
@@ -204,7 +215,7 @@
               <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
             </div>
             <h3>Dates</h3>
-            <p>Du vendredi 9 au dimanche 11 juillet 2027. Ouverture des portes à 16h.</p>
+            <p>Samedi 24 et dimanche 25 juillet 2027. Premiers concerts à 15h.</p>
           </div>
           <div class="info-card reveal">
             <div class="info-card__icon" aria-hidden="true">
@@ -218,7 +229,7 @@
               <svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
             </div>
             <h3>Billets</h3>
-            <p>Pass 1 jour dès 45&nbsp;€, pass 3 jours dès 110&nbsp;€. Tarifs réduits disponibles.</p>
+            <p>Pass 1 jour dès 45&nbsp;€, pass week-end dès 110&nbsp;€. Tarifs réduits disponibles.</p>
           </div>
         </div>
       </div>

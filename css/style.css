@@ -488,6 +488,170 @@ button, input { font: inherit; }
   text-transform: uppercase; color: var(--indigo);
 }
 
+.lineup__grid--3 { grid-template-columns: repeat(3, 1fr); }
+.lineup__grid--3 .artist__visual { aspect-ratio: 4 / 3; }
+.page-hero__title--long { font-size: clamp(2.4rem, 8vw, 5.5rem); }
+
+/* ---------- Page Programmation : grille horaire ---------- */
+.schedule { background: var(--white); }
+.schedule--alt { background: var(--yellow); }
+
+.schedule__scroll {
+  overflow-x: auto;
+  background: var(--white);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.schedule__table { width: 100%; min-width: 760px; border-collapse: collapse; }
+.schedule__table thead th {
+  background: var(--indigo); color: var(--white);
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+  padding: 1rem; text-align: left;
+}
+.schedule__table tbody th {
+  font-family: var(--font-display); font-size: 1.15rem; color: var(--indigo);
+  padding: 0.8rem 1rem; text-align: left; white-space: nowrap;
+  background: var(--yellow-light);
+}
+.schedule__table td { padding: 0.6rem; vertical-align: middle; }
+.schedule__table tbody tr + tr > * { border-top: 2px solid rgba(27, 26, 46, 0.12); }
+.schedule__table tbody th, .schedule__table td + td { border-right: 2px solid rgba(27, 26, 46, 0.08); }
+
+.slot {
+  display: block;
+  padding: 0.6rem 0.8rem;
+  border-radius: 14px;
+  font-weight: 700; font-size: 0.95rem; line-height: 1.25;
+}
+.slot small { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; opacity: 0.85; }
+.slot--artist {
+  background: var(--yellow); color: var(--indigo);
+  border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
+  transition: transform var(--transition);
+}
+.slot--headliner {
+  background: var(--pink); color: var(--ink);
+  border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 1.05rem;
+  transition: transform var(--transition);
+}
+a.slot:hover { transform: translateY(-2px); }
+.slot--event { background: var(--indigo); color: var(--white); border: 2px solid var(--ink); }
+.slot--tbc { color: var(--ink); border: 2px dashed rgba(27, 26, 46, 0.45); font-weight: 500; }
+.slot--closed { color: rgba(27, 26, 46, 0.72); background: rgba(27, 26, 46, 0.06); font-weight: 500; }
+
+.schedule-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2rem; }
+.schedule-legend .slot { display: inline-block; font-size: 0.85rem; padding: 0.35rem 0.9rem; }
+
+/* ---------- Cartes artistes cliquables ---------- */
+.artist--link { position: relative; }
+.artist--link .artist__name a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.artist--link .artist__name a:focus-visible { outline: none; }
+.artist--link .artist__name a:focus-visible::after { outline: 3px solid var(--yellow); outline-offset: 4px; }
+.artist--link:hover .artist__name { color: var(--yellow); }
+
+.artist__visual--photo { background: var(--indigo-deep); }
+.artist__visual--photo::after { display: none; }
+.artist__visual--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+
+.headliner__link { margin-top: 1.4rem; align-self: flex-start; }
+
+/* ---------- Page artiste ---------- */
+.artist-page {
+  padding: calc(var(--header-h) + 2.5rem) 0 clamp(4rem, 9vw, 6.5rem);
+  background:
+    radial-gradient(circle at 70% 20%, var(--yellow-light) 0%, transparent 55%),
+    var(--yellow);
+}
+.link-arrow--back { margin-bottom: 2rem; }
+.link-arrow--back:hover span { transform: translateX(-5px); }
+
+.artist-sheet {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  background: var(--white);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 0 var(--ink);
+  overflow: hidden;
+}
+.artist-sheet[hidden], .artist-missing[hidden] { display: none; }
+
+.artist-sheet__visual {
+  position: relative; min-height: 460px;
+  border-right: 2.5px solid var(--ink);
+}
+.artist-sheet__visual:not(.artist-sheet__visual--placeholder) { background: var(--indigo-deep); }
+.artist-sheet__visual img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 20%;
+}
+/* Visuel de remplacement (artistes sans photo) */
+.artist-sheet__visual--placeholder::after {
+  content: ""; position: absolute; left: 50%; bottom: 20%;
+  width: 46%; aspect-ratio: 1; border-radius: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 -70px 0 -48px rgba(255, 255, 255, 0.25);
+}
+
+.artist-sheet__body { padding: clamp(2rem, 4vw, 3.2rem); }
+.artist-sheet__tag {
+  display: inline-block;
+  background: var(--indigo); color: var(--yellow);
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em;
+  padding: 0.4rem 1rem; border-radius: 999px; border: 2px solid var(--ink);
+}
+.artist-sheet__name {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 0.92;
+  text-transform: uppercase; color: var(--indigo);
+  text-shadow: 4px 4px 0 var(--pink);
+  margin: 1rem 0 0.6rem;
+}
+.artist-sheet__genre { font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; }
+.artist-sheet__lead { font-size: 1.2rem; font-weight: 500; margin-top: 1rem; }
+
+.artist-sheet__slot {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem;
+  margin: 1.6rem 0;
+}
+.artist-sheet__slot > div {
+  background: var(--yellow);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 0 var(--ink);
+  padding: 0.8rem 1rem;
+}
+.artist-sheet__slot dt { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; }
+.artist-sheet__slot dd { font-family: var(--font-display); color: var(--indigo); font-size: 1.05rem; line-height: 1.2; margin-top: 0.2rem; }
+
+.artist-sheet__bio p + p { margin-top: 0.8rem; }
+
+.artist-sheet__subtitle {
+  font-family: var(--font-display); font-size: 1.2rem;
+  text-transform: uppercase; color: var(--indigo);
+  margin: 1.6rem 0 0.8rem;
+}
+.artist-sheet__tracks { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.artist-sheet__tracks li {
+  background: var(--white); color: var(--indigo);
+  font-weight: 700; font-size: 0.95rem;
+  padding: 0.35rem 0.9rem; border-radius: 999px; border: 2px solid var(--indigo);
+}
+.artist-sheet__tracks li::before { content: "♪ "; color: var(--pink); }
+
+.artist-sheet__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+.artist-missing {
+  background: var(--white);
+  border: 2.5px solid var(--ink); border-radius: var(--radius-lg);
+  box-shadow: 0 8px 0 var(--ink);
+  padding: clamp(2.5rem, 6vw, 4rem) 2rem;
+  text-align: center;
+}
+.artist-missing p { margin: 0.5rem 0 1.8rem; font-size: 1.1rem; }
+
 /* ---------- Newsletter ---------- */
 .newsletter__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
 .newsletter__form { display: flex; flex-wrap: wrap; gap: 0.8rem; }
@@ -534,6 +698,8 @@ button, input { font: inherit; }
 @media (max-width: 960px) {
   .lineup__grid { grid-template-columns: repeat(2, 1fr); }
   .headliner { grid-template-columns: 1fr; }
+  .artist-sheet { grid-template-columns: 1fr; }
+  .artist-sheet__visual { min-height: 360px; border-right: none; border-bottom: 2.5px solid var(--ink); }
   .headliner__visual { min-height: 340px; border-right: none; border-bottom: 2.5px solid var(--ink); }
   .headliner__visual img { object-position: 50% 15%; }
   .about__grid, .newsletter__inner { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -568,6 +734,8 @@ button, input { font: inherit; }
   .artist__name { font-size: 1.05rem; }
   .logo-strip { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
   .hero__cta .btn { width: 100%; }
+  .artist-sheet__slot { grid-template-columns: 1fr; }
+  .artist-sheet__actions .btn { width: 100%; }
   .header__name { font-size: 1.05rem; }
 }
 

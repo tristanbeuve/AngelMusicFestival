@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Angel Music – Programmation complète du festival pop : horaires et scènes du samedi 24 et du dimanche 25 juillet 2027.">
+  <title>Programmation – Angel Music</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ EN-TÊTE ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__brand" aria-label="Angel Music – accueil">
+        <img src="assets/img/logo.png" alt="" class="header__logo">
+        <span class="header__name">Angel Music</span>
+      </a>
+
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Accueil</a></li>
+          <li><a href="programmation.html" class="nav__link is-active" aria-current="page">Programmation</a></li>
+          <li><a href="index.html#infos" class="nav__link">Infos pratiques</a></li>
+          <li><a href="partenaires.html" class="nav__link">Partenaires</a></li>
+          <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+        </ul>
+        <a href="https://edu-angel-music-festival.odoo.com/event/angel-music-festival-2027-1/register" class="btn btn--primary btn--sm" target="_blank" rel="noopener">Billetterie</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ EN-TÊTE DE PAGE ============ -->
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <p class="hero__kicker">Festival Pop · 24 &amp; 25 juillet 2027</p>
+        <h1 class="page-hero__title page-hero__title--long">La<br>programmation</h1>
+        <p class="page-hero__lead">
+          Deux jours, quatre scènes : Grande Scène, Scène Électro, Scène Découvertes et Le Chapiteau.
+          Cliquez sur un artiste pour découvrir sa fiche.
+        </p>
+        <ul class="schedule-legend" aria-label="Légende">
+          <li><span class="slot slot--artist">Artiste</span></li>
+          <li><span class="slot slot--headliner">Tête d'affiche</span></li>
+          <li><span class="slot slot--tbc">À confirmer</span></li>
+          <li><span class="slot slot--closed">Fermée</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SAMEDI ============ -->
+    <section class="schedule section" id="samedi">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__kicker">Jour 1</p>
+          <h2 class="section__title">Samedi 24 juillet 2027</h2>
+        </div>
+
+        <div class="schedule__scroll">
+          <table class="schedule__table">
+            <caption class="sr-only">Programme du samedi 24 juillet 2027 par horaire et par scène</caption>
+            <thead>
+              <tr><th scope="col">Horaire</th><th scope="col">Grande Scène</th><th scope="col">Scène Électro</th><th scope="col">Scène Découvertes</th><th scope="col">Le Chapiteau</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">15h00</th>
+                <td><span class="slot slot--closed">Fermée</span></td>
+                <td><span class="slot slot--closed">Fermée</span></td>
+                <td><span class="slot slot--event">Groupe étudiant (tremplin)</span></td>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+              </tr>
+              <tr>
+                <th scope="row">17h00</th>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+                <td><a href="artiste.html?id=salome-rive" class="slot slot--artist">Salomé Rive</a></td>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+              </tr>
+              <tr>
+                <th scope="row">19h00</th>
+                <td><a href="artiste.html?id=kassandre" class="slot slot--artist">Kassandre</a></td>
+                <td><a href="artiste.html?id=pulse-unit" class="slot slot--artist">Pulse Unit</a></td>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+                <td><a href="artiste.html?id=les-indecis" class="slot slot--artist">Les Indécis <small>acoustique</small></a></td>
+              </tr>
+              <tr>
+                <th scope="row">21h00</th>
+                <td><a href="artiste.html?id=dua-lipa" class="slot slot--headliner">Dua Lipa <small>tête d'affiche</small></a></td>
+                <td><span class="slot slot--closed">Fermée pendant Dua Lipa</span></td>
+                <td><span class="slot slot--closed">Fermée pendant Dua Lipa</span></td>
+                <td><span class="slot slot--closed">Fermée pendant Dua Lipa</span></td>
+              </tr>
+              <tr>
+                <th scope="row">23h00</th>
+                <td><span class="slot slot--closed">Fermée</span></td>
+                <td><a href="artiste.html?id=nova-kid" class="slot slot--artist">Nova Kid</a></td>
+                <td><span class="slot slot--closed">Fermée</span></td>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIMANCHE ============ -->
+    <section class="schedule schedule--alt section" id="dimanche">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__kicker">Jour 2</p>
+          <h2 class="section__title">Dimanche 25 juillet 2027</h2>
+        </div>
+
+        <div class="schedule__scroll">
+          <table class="schedule__table">
+            <caption class="sr-only">Programme du dimanche 25 juillet 2027 par horaire et par scène</caption>
+            <thead>
+              <tr><th scope="col">Horaire</th><th scope="col">Grande Scène</th><th scope="col">Scène Électro</th><th scope="col">Scène Découvertes</th><th scope="col">Le Chapiteau</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">15h00</th>
+                <td><span class="slot slot--closed">Fermée</span></td>
+                <td><span class="slot slot--closed">Fermée</span></td>
+                <td><span class="slot slot--event">Finale du tremplin étudiant</span></td>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+              </tr>
+              <tr>
+                <th scope="row">17h00</th>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+              </tr>
+              <tr>
+                <th scope="row">19h00</th>
+                <td><a href="artiste.html?id=marlo-et-les-ondes" class="slot slot--artist">Marlo &amp; les Ondes</a></td>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+                <td><span class="slot slot--closed">Fermée</span></td>
+                <td><span class="slot slot--tbc">À confirmer</span></td>
+              </tr>
+              <tr>
+                <th scope="row">20h30</th>
+                <td><span class="slot slot--tbc">Clôture <small>à confirmer</small></span></td>
+                <td><span class="slot slot--closed">Fermée</span></td>
+                <td><span class="slot slot--closed">Fermée</span></td>
+                <td><span class="slot slot--closed">Fermé</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BILLETTERIE ============ -->
+    <section class="cta cta--standalone section">
+      <div class="container cta__inner">
+        <h2 class="cta__title">Votre week-end<br>vous attend&nbsp;!</h2>
+        <p>Pass 1 jour ou pass week-end : choisissez votre formule.</p>
+        <a href="https://edu-angel-music-festival.odoo.com/event/angel-music-festival-2027-1/register" class="btn btn--yellow" target="_blank" rel="noopener">Acheter mes billets</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__name">Angel Music</span>
+        <span class="footer__tag">Festival Pop</span>
+      </div>
+      <ul class="footer__links">
+        <li>
+          <a href="#" class="social" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" class="social__dot"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="social" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="social" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>
+          </a>
+        </li>
+        <li><a href="partenaires.html">Partenaires</a></li>
+        <li><a href="#">Mentions légales</a></li>
+      </ul>
+      <p class="footer__copy">© <span id="year"></span> Angel Music. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

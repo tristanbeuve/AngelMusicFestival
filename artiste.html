@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Angel Music – Fiche artiste : biographie, jour, scène et horaire de passage.">
+  <title>Artiste – Angel Music</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ EN-TÊTE ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__brand" aria-label="Angel Music – accueil">
+        <img src="assets/img/logo.png" alt="" class="header__logo">
+        <span class="header__name">Angel Music</span>
+      </a>
+
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Accueil</a></li>
+          <li><a href="programmation.html" class="nav__link is-active">Programmation</a></li>
+          <li><a href="index.html#infos" class="nav__link">Infos pratiques</a></li>
+          <li><a href="partenaires.html" class="nav__link">Partenaires</a></li>
+          <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+        </ul>
+        <a href="https://edu-angel-music-festival.odoo.com/event/angel-music-festival-2027-1/register" class="btn btn--primary btn--sm" target="_blank" rel="noopener">Billetterie</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="artist-page">
+      <div class="container">
+        <a href="programmation.html" class="link-arrow link-arrow--back"><span aria-hidden="true">←</span> Toute la programmation</a>
+
+        <!-- ============ FICHE ARTISTE (remplie par js/artistes.js) ============ -->
+        <article class="artist-sheet" id="artist-page" hidden>
+          <div class="artist-sheet__visual"></div>
+
+          <div class="artist-sheet__body">
+            <p class="artist-sheet__tag"></p>
+            <h1 class="artist-sheet__name"></h1>
+            <p class="artist-sheet__genre"></p>
+            <p class="artist-sheet__lead"></p>
+
+            <dl class="artist-sheet__slot">
+              <div><dt>Jour</dt><dd data-field="jour"></dd></div>
+              <div><dt>Scène</dt><dd data-field="scene"></dd></div>
+              <div><dt>Heure</dt><dd data-field="heure"></dd></div>
+            </dl>
+
+            <div class="artist-sheet__bio"></div>
+
+            <h2 class="artist-sheet__subtitle">Titres incontournables</h2>
+            <ul class="artist-sheet__tracks"></ul>
+
+            <div class="artist-sheet__actions">
+              <a href="#" class="btn btn--primary artist-sheet__book" target="_blank" rel="noopener">Réserver mon pass</a>
+              <a href="#" class="btn btn--ghost artist-sheet__listen" target="_blank" rel="noopener noreferrer">Écouter sur Deezer</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============ ARTISTE INTROUVABLE ============ -->
+        <div class="artist-missing" id="artist-not-found" hidden>
+          <h1 class="artist-sheet__name">Artiste introuvable</h1>
+          <p>Cet artiste ne fait pas (encore&nbsp;?) partie de la programmation.</p>
+          <a href="programmation.html" class="btn btn--primary">Voir la programmation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AUTRES ARTISTES ============ -->
+    <section class="lineup section">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__kicker section__kicker--light">Programmation</p>
+          <h2 class="section__title section__title--light">Les autres artistes</h2>
+        </div>
+        <div class="lineup__grid" id="other-artists"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__name">Angel Music</span>
+        <span class="footer__tag">Festival Pop</span>
+      </div>
+      <ul class="footer__links">
+        <li>
+          <a href="#" class="social" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" class="social__dot"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="social" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="social" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>
+          </a>
+        </li>
+        <li><a href="partenaires.html">Partenaires</a></li>
+        <li><a href="#">Mentions légales</a></li>
+      </ul>
+      <p class="footer__copy">© <span id="year"></span> Angel Music. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="js/artistes.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

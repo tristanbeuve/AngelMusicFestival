@@ -3,7 +3,7 @@
    ========================================================== */
 
 // Date de début du festival (à adapter)
-const FESTIVAL_DATE = new Date("2027-07-09T16:00:00+02:00");
+const FESTIVAL_DATE = new Date("2027-07-24T15:00:00+02:00"); // premier concert : samedi 24 juillet, 15h
 
 document.addEventListener("DOMContentLoaded", () => {
   initHeader();
