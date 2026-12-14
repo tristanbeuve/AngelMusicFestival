@@ -580,8 +580,6 @@ a.slot:hover { transform: translateY(-2px); }
 .slot--tbc { color: var(--ink); border: 2px dashed rgba(27, 26, 46, 0.45); font-weight: 500; }
 .slot--closed { color: rgba(27, 26, 46, 0.72); background: rgba(27, 26, 46, 0.06); font-weight: 500; }
 
-.schedule-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2rem; }
-.schedule-legend .slot { display: inline-block; font-size: 0.85rem; padding: 0.35rem 0.9rem; }
 
 /* ---------- Cartes artistes cliquables ---------- */
 .artist--link { position: relative; }
