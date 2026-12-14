@@ -470,6 +470,7 @@ button, input { font: inherit; }
   font-size: 1.4rem;
 }
 .legal-card--indigo .legal-card__number { color: var(--yellow); }
+.legal-card--pink .legal-card__number { color: var(--indigo); }
 .legal-card h2 {
   margin-bottom: 0.8rem;
   color: var(--indigo);
