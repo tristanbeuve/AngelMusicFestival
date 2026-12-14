@@ -703,6 +703,19 @@ a.slot:hover { transform: translateY(-2px); }
 .newsletter__message.is-error { color: #c0183d; }
 .newsletter__message.is-success { color: var(--indigo); }
 
+/* ---------- Plan du festival ---------- */
+.festival-map { background: var(--yellow-light); }
+.festival-map__intro { max-width: 620px; margin: 1rem auto 0; }
+.festival-map__figure {
+  max-width: 1000px; margin: 0 auto;
+  background: var(--white); border: 2.5px solid var(--ink);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.festival-map__figure a { display: block; cursor: zoom-in; }
+.festival-map__figure img { width: 100%; height: auto; }
+.festival-map__figure figcaption { padding: 0.9rem 1.2rem 1.1rem; text-align: center; font-size: 0.9rem; font-weight: 500; }
+
 /* ---------- Footer ---------- */
 .footer { background: var(--ink); color: var(--white); padding: 3rem 0; }
 .footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
