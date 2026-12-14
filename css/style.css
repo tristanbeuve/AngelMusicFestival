@@ -272,6 +272,8 @@ button, input { font: inherit; }
 }
 .stats__item:nth-child(2), .stats__item:nth-child(3) { transform: rotate(-1.5deg); }
 .stats__item:hover { transform: translateY(-4px) rotate(0); }
+/* Nombre impair de cases : la dernière prend toute la largeur */
+.stats__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .stats__item:nth-child(3) { background: var(--pink); }
 .stats__item:nth-child(2) { background: var(--indigo); color: var(--white); }
 .stats__item:nth-child(2) .stats__value { color: var(--yellow); }

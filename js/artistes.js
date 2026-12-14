@@ -25,7 +25,7 @@ const ARTISTES = [
     bio: [
       "Née à Londres en 1995, Dua Lipa s'impose dès son premier album avec « New Rules », devenu un hymne pop mondial.",
       "Avec Future Nostalgia (2020), elle remet la disco au cœur de la pop, puis poursuit l'aventure avec Radical Optimism (2024).",
-      "Pendant son concert sur la Grande Scène, toutes les autres scènes du festival font silence : tout le Parc des Anges danse avec elle.",
+      "Pendant son concert sur la Grande Scène, toutes les autres scènes du festival font silence : tout le Puy du Corn danse avec elle.",
     ],
     titres: ["Levitating", "Don't Start Now", "New Rules", "Houdini"],
     ecoute: "https://www.deezer.com/search/Dua%20Lipa",
@@ -38,6 +38,7 @@ const ARTISTES = [
     scene: "Scène Découvertes",
     heure: "17h00",
     visuel: 3,
+    photo: { src: "assets/img/artistes/salome-rive.jpg", alt: "Portrait de Salomé Rive" },
     accroche: "Une voix à découvrir sur la scène des talents émergents.",
     bio: [
       "Salomé Rive ouvre le bal de l'après-midi sur la Scène Découvertes, l'espace du festival dédié aux nouveaux talents.",
@@ -51,6 +52,7 @@ const ARTISTES = [
     scene: "Grande Scène",
     heure: "19h00",
     visuel: 1,
+    photo: { src: "assets/img/artistes/kassandre.jpg", alt: "Portrait de Kassandre" },
     accroche: "Elle lance la soirée sur la Grande Scène.",
     bio: [
       "Kassandre a l'honneur d'ouvrir la Grande Scène le samedi soir, juste avant la tête d'affiche du festival.",
@@ -65,6 +67,7 @@ const ARTISTES = [
     heure: "19h00",
     genre: "Électro",
     visuel: 4,
+    photo: { src: "assets/img/artistes/pulse-unit.jpg", alt: "Portrait de Pulse Unit" },
     accroche: "Premier rendez-vous de la soirée sur la Scène Électro.",
     bio: [
       "Pulse Unit fait monter la température de la Scène Électro en début de soirée.",
@@ -79,6 +82,7 @@ const ARTISTES = [
     heure: "19h00",
     genre: "Acoustique",
     visuel: 2,
+    photo: { src: "assets/img/artistes/les-indecis.jpg", alt: "Portrait de Les Indécis" },
     accroche: "Un set acoustique, au plus près du public, sous le Chapiteau.",
     bio: [
       "Les Indécis posent leurs instruments sous le Chapiteau pour un concert acoustique, la parenthèse intimiste du samedi.",
@@ -93,6 +97,7 @@ const ARTISTES = [
     heure: "23h00",
     genre: "Électro",
     visuel: 1,
+    photo: { src: "assets/img/artistes/nova-kid.png", alt: "Portrait de Nova Kid" },
     accroche: "Le dernier set du samedi, pour danser jusque tard dans la nuit.",
     bio: [
       "Après le concert de la tête d'affiche, Nova Kid prend le relais sur la Scène Électro et referme la nuit du samedi.",
@@ -106,6 +111,7 @@ const ARTISTES = [
     scene: "Grande Scène",
     heure: "19h00",
     visuel: 3,
+    photo: { src: "assets/img/artistes/marlo-et-les-ondes.jpg", alt: "Portrait de Marlo & les Ondes" },
     accroche: "Le grand concert du dimanche soir.",
     bio: [
       "Marlo & les Ondes montent sur la Grande Scène le dimanche soir, juste avant la clôture du festival.",
