@@ -13,7 +13,7 @@
   --indigo: #3a2bd2;
   --indigo-dark: #24189a;
   --indigo-deep: #160f63;
-  --pink: #f2607f;
+  --pink: a#f2607f;
   --pink-light: #ff8fa6;
   --ink: #1b1a2e;
   --white: #fffdf6; 
@@ -782,4 +782,83 @@ a.slot:hover { transform: translateY(-2px); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Contact ---------- */
+.contact { background: var(--yellow-light); }
+
+.contact__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.contact__intro p { margin-top: 1.4rem; max-width: 44ch; }
+
+.contact__form {
+  display: flex; flex-direction: column; gap: 1.3rem;
+  background: var(--white);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 0 var(--ink);
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+}
+
+.contact__field { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.contact__field label {
+  font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--indigo);
+}
+
+.contact__field input,
+.contact__field textarea {
+  font: inherit; color: var(--ink);
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  background: var(--white);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.contact__field textarea { resize: vertical; min-height: 150px; line-height: 1.5; }
+.contact__field input::placeholder,
+.contact__field textarea::placeholder { color: rgba(27, 26, 46, 0.45); }
+
+.contact__field input:focus,
+.contact__field textarea:focus {
+  outline: none;
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 4px rgba(58, 43, 210, 0.2);
+}
+
+/* Champ invalide (classe ajoutée en JS) */
+.contact__field.is-invalid input,
+.contact__field.is-invalid textarea,
+.contact__field input[aria-invalid="true"],
+.contact__field textarea[aria-invalid="true"] {
+  border-color: #c0183d;
+  box-shadow: 0 0 0 4px rgba(192, 24, 61, 0.15);
+}
+
+.contact__error {
+  min-height: 1.2em;
+  font-size: 0.85rem; font-weight: 700;
+  color: #c0183d;
+}
+
+.contact__form .btn { align-self: flex-start; }
+
+.contact__message { font-weight: 700; min-height: 1.6em; }
+.contact__message.is-error { color: #c0183d; }
+.contact__message.is-success { color: var(--indigo); }
+
+@media (max-width: 960px) {
+  .contact__inner { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+@media (max-width: 520px) {
+  .contact__form .btn { width: 100%; }
 }
