@@ -427,6 +427,17 @@ button, input { font: inherit; }
 .logo-strip__item:nth-child(even) { transform: rotate(-1.5deg); }
 .logo-strip__item:hover { transform: translateY(-4px) rotate(0); }
 .logo-strip__item img { height: 64px; width: 100%; object-fit: contain; }
+.logo-strip--3 { grid-template-columns: repeat(3, 1fr); max-width: 760px; margin-inline: auto; }
+.logo-strip--3 .logo-strip__item img { height: 110px; }
+
+/* Nom du partenaire affiché en attendant son logo officiel */
+.partner-wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: var(--indigo);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
 
 .partners-teaser__more { text-align: center; margin-top: 3rem; }
 
