@@ -441,12 +441,14 @@ button, input { font: inherit; }
 .page-hero__inner { display: flex; flex-direction: column; align-items: center; }
 .page-hero__title {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 11vw, 7.5rem);
+  font-size: clamp(2rem, 11vw, 7.5rem);
   line-height: 0.9;
   text-transform: uppercase;
   color: var(--indigo);
   margin: 0.8rem 0 1.6rem;
   text-shadow: 5px 5px 0 var(--pink);
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .page-hero__lead { max-width: 60ch; font-size: 1.15rem; font-weight: 500; }
 
@@ -529,7 +531,7 @@ button, input { font: inherit; }
 
 .lineup__grid--3 { grid-template-columns: repeat(3, 1fr); }
 .lineup__grid--3 .artist__visual { aspect-ratio: 4 / 3; }
-.page-hero__title--long { font-size: clamp(2.4rem, 8vw, 5.5rem); }
+.page-hero__title--long { font-size: clamp(1.8rem, 8vw, 5.5rem); }
 
 /* ---------- Page Programmation : grille horaire ---------- */
 .schedule { background: var(--white); }
@@ -776,6 +778,44 @@ a.slot:hover { transform: translateY(-2px); }
   .artist-sheet__slot { grid-template-columns: 1fr; }
   .artist-sheet__actions .btn { width: 100%; }
   .header__name { font-size: 1.05rem; }
+  .page-hero__title { text-shadow: 3px 3px 0 var(--pink); }
+}
+
+@media (max-width: 480px) {
+  .lineup__grid, .lineup__grid--3 { grid-template-columns: 1fr; }
+  .artist__name { font-size: 1.35rem; }
+}
+
+/* Grille horaire en cartes empilées sur mobile */
+@media (max-width: 760px) {
+  .schedule__scroll { overflow: visible; background: none; border: none; box-shadow: none; border-radius: 0; }
+  .schedule__table { min-width: 0; }
+  .schedule__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .schedule__table, .schedule__table tbody, .schedule__table tr,
+  .schedule__table th, .schedule__table td { display: block; width: 100%; }
+  .schedule__table tbody tr {
+    background: var(--white);
+    border: 2.5px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .schedule__table tbody tr + tr > * { border-top: none; }
+  .schedule__table tbody th { border-right: none; border-bottom: 2.5px solid var(--ink); }
+  .schedule__table td {
+    display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 0.6rem;
+    padding: 0.5rem 0.8rem; border-right: none;
+  }
+  .schedule__table td + td { border-right: none; border-top: 2px solid rgba(27, 26, 46, 0.08); }
+  .schedule__table td::before {
+    content: attr(data-label);
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 380px) {
+  .schedule__table td { grid-template-columns: 1fr; gap: 0.3rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
