@@ -79,6 +79,8 @@ button, input { font: inherit; }
 .btn--primary:hover { background: var(--indigo-dark); }
 .btn--ghost { background: transparent; color: var(--indigo); }
 .btn--ghost:hover { background: var(--white); }
+.hero__cta .btn--ghost { background: var(--yellow); }
+.hero__cta .btn--ghost:hover { background: var(--yellow-light); }
 .btn--yellow { background: var(--yellow); color: var(--ink); }
 .btn--yellow:hover { background: var(--yellow-light); }
 .btn--sm { padding: 0.6rem 1.3rem; font-size: 0.95rem; }
@@ -168,10 +170,19 @@ button, input { font: inherit; }
   padding-top: calc(var(--header-h) + 2rem);
   display: flex; flex-direction: column; justify-content: space-between;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 35%, var(--yellow-light) 0%, transparent 55%),
-    var(--yellow);
 }
+/* Photo de fond avec voile jaune : s'arrête derrière le bandeau bleu (marquee) */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  bottom: calc(1.5rem + 2rem); /* marge sous le bandeau + ~moitié de sa hauteur */
+  background:
+    linear-gradient(rgba(248, 207, 92, 0.55), rgba(248, 207, 92, 0.55)),
+    url("../assets/img/Delta_Festival_2025_main_stage_2(1).jpg") center / cover no-repeat;
+  z-index: 0;
+}
+.hero > * { position: relative; z-index: 1; }
 
 .hero__inner {
   flex: 1;
